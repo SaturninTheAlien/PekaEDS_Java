@@ -2,9 +2,9 @@ package pekaeds.ui.actions;
 
 import javax.swing.*;
 
+import pekaec.ui.UnsavedChangesDialog;
 import pekaeds.ui.filefilters.FileFilters;
 import pekaeds.ui.main.PekaEDSGUI;
-import pekaeds.ui.misc.UnsavedChangesDialog;
 import pk2.filesystem.PK2FileSystem;
 
 import java.awt.event.ActionEvent;

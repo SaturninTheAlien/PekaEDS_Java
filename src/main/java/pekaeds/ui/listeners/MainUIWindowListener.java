@@ -3,8 +3,8 @@ package pekaeds.ui.listeners;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
+import pekaec.ui.UnsavedChangesDialog;
 import pekaeds.ui.main.PekaEDSGUI;
-import pekaeds.ui.misc.UnsavedChangesDialog;
 
 public class MainUIWindowListener extends WindowAdapter {
     private PekaEDSGUI gui;

@@ -1,4 +1,4 @@
-package pekaeds;
+package pekaec;
 
 
 
@@ -10,10 +10,10 @@ import javax.swing.SwingUtilities;
 
 import org.tinylog.Logger;
 
+import pekaec.ui.AppEnum;
+import pekaec.ui.AppSelectionDialog;
+import pekaec.ui.InitialSetupDialog;
 import pekaeds.ui.main.PekaEDSGUI;
-import pekaeds.ui.misc.AppEnum;
-import pekaeds.ui.misc.AppSelectionDialog;
-import pekaeds.ui.misc.InitialSetupDialog;
 import pekaep.PekaEPGUI;
 import pekase3.PekaSE3GUI;
 import pk2.filesystem.FHSHelper;
@@ -21,7 +21,7 @@ import pk2.filesystem.PK2FileSystem;
 import pk2.settings.Settings;
 import pk2.util.LookAndFeelHelper;
 
-public class PekaEDS {
+public class Main {
     private static AppEnum selectedApp = AppEnum.NOT_SELECTED;
 
     public static void main(String[] args) {
@@ -31,6 +31,16 @@ public class PekaEDS {
 
             switch (state) {
             case 0:{
+
+                switch (arg) {
+                    case "--theme":
+                        
+                        break;
+                
+                    default:
+                        break;
+                }
+
                 if(arg=="--theme"){
                     state = 1;
                 }

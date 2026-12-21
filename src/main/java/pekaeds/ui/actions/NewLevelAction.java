@@ -2,8 +2,8 @@ package pekaeds.ui.actions;
 
 import javax.swing.*;
 
+import pekaec.ui.UnsavedChangesDialog;
 import pekaeds.ui.main.PekaEDSGUI;
-import pekaeds.ui.misc.UnsavedChangesDialog;
 
 import java.awt.event.ActionEvent;
 

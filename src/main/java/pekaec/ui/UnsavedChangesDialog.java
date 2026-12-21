@@ -1,4 +1,4 @@
-package pekaeds.ui.misc;
+package pekaec.ui;
 
 import javax.swing.*;
 

@@ -13,6 +13,7 @@ import java.util.List;
 
 import org.tinylog.Logger;
 
+import pekaec.ui.UnsavedChangesDialog;
 import pekaeds.data.Layer;
 import pekaeds.data.PekaEDSVersion;
 import pekaeds.tool.*;
@@ -29,7 +30,6 @@ import pekaeds.ui.sector.SectorResizeDialog;
 import pekaeds.ui.sector.SectorStatisticsDialog;
 import pekaeds.ui.mappanel.MapPanel;
 import pekaeds.ui.minimappanel.MiniMapPanel;
-import pekaeds.ui.misc.UnsavedChangesDialog;
 import pekaeds.ui.sectorlistpanel.SectorListPanel;
 import pekaeds.ui.spritelistpanel.SpritesPanel;
 import pekaeds.ui.tilesetpanel.TilesetPanel;

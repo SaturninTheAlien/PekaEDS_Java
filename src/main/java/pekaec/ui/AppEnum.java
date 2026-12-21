@@ -1,7 +1,8 @@
-package pekaeds.ui.misc;
+package pekaec.ui;
 
 public enum AppEnum {
     NOT_SELECTED("App not selected", false),
+    EPISODE_MODE("Episode Mode", true),
     LEVEL_EDITOR("Level Editor", true),
     SPRITE_EDITOR("Sprite Editor", true),
     EPISODE_PACKER("Episode packing tool", true);
