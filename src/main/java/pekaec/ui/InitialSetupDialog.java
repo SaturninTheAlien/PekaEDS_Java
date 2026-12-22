@@ -14,6 +14,11 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
+/**
+ * @deprecated Replaced by automatic settings initialization
+ * and {@link GameNotFoundDialog}.
+ */
+@Deprecated(forRemoval = true)
 public class InitialSetupDialog extends JDialog {
     private JTextField tfPath = new JTextField();
     private JTextField tfDefaultAuthor = new JTextField();
@@ -71,10 +76,10 @@ public class InitialSetupDialog extends JDialog {
         cbUseAutosaves.setSelected(true);
 
 
-        File installed_pk2 = FHSHelper.findPK2();
+        /*File installed_pk2 = FHSHelper.findPK2();
         if(installed_pk2!=null){
             this.tfPath.setText(installed_pk2.getAbsolutePath());
-        }
+        }*/
 
         btnBrowse.addActionListener(e -> {
             var fc = new JFileChooser();

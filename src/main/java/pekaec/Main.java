@@ -31,27 +31,25 @@ public class Main {
 
             switch (state) {
             case 0:{
-
                 switch (arg) {
                     case "--theme":
-                        
+                        state = 1;                        
                         break;
-                
+                    case "level-editor":
+                    case "--level-editor":
+                        selectedApp = AppEnum.LEVEL_EDITOR;
+                        break;
+
+                    case "sprite-editor":
+                    case "--sprite-editor":
+                        selectedApp = AppEnum.SPRITE_EDITOR;
+                        break;
+                    case "episode-packer":
+                    case "--episode-packer":
+                        selectedApp = AppEnum.EPISODE_PACKER; 
+                        break;
                     default:
                         break;
-                }
-
-                if(arg=="--theme"){
-                    state = 1;
-                }
-                else if(arg=="level-editor"){
-                    selectedApp = AppEnum.LEVEL_EDITOR;
-                }
-                else if(arg=="sprite-editor"){
-                    selectedApp = AppEnum.SPRITE_EDITOR;
-                }
-                else if(arg=="episode-packer"){
-                    selectedApp = AppEnum.EPISODE_PACKER; 
                 }
             }
             break;    
@@ -78,25 +76,22 @@ public class Main {
         });
 
         if (!loadSettings()) {
-
             if(Settings.getLookAndFeel()==null){
                 Settings.setLookAndFeel(LookAndFeelHelper.getDefaultTheme());
             }
+            LookAndFeelHelper.updateTheme();
 
             
-            LookAndFeelHelper.updateTheme();
             InitialSetupDialog initialSetupDialog = new InitialSetupDialog(null);
             if (initialSetupDialog.setupCompleted()) {
                 initialSetupDialog.dispose();
                 loadSettings();
                 selectApp();
-                //SwingUtilities.invokeLater(PekaEDSGUI::new);
             }
         } else {
 
             LookAndFeelHelper.updateTheme();
             selectApp();
-            //SwingUtilities.invokeLater(PekaEDSGUI::new);
         }
     }
 

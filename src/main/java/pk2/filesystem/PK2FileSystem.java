@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FilenameFilter;
 import java.nio.file.Paths;
+import java.util.Locale;
 
 public class PK2FileSystem {
 
@@ -21,6 +22,7 @@ public class PK2FileSystem {
     public static final String LIFE_DIR = "rle";
 
     private static File mAssetsPath;
+
     private static File mEpisodePath;
     
     //private static String mEpisodeName;
@@ -57,11 +59,12 @@ public class PK2FileSystem {
         return Paths.get(mAssetsPath.getPath(), subfolder).toFile();
     }
 
-
+    @Deprecated(forRemoval = true)
     public static File getEpisodeDir(){
         return mEpisodePath;
     }
 
+    @Deprecated(forRemoval = true)
     public static File getEpisodeAssetsPath(String subFolder){        
         return mEpisodePath==null ? null : Paths.get(mEpisodePath.getPath(), subFolder).toFile();
     }
@@ -73,8 +76,9 @@ public class PK2FileSystem {
     public static File getPK2Stuff2File() {
         return Paths.get(mAssetsPath.getPath(), "gfx", PK2_STUFF2_NAME).toFile();
     }
-
-
+    
+    
+    @Deprecated(forRemoval = true)
     public static void setEpisodeDir(File dir){
         if(dir!=null && dir.exists()){
             mEpisodePath = dir;
@@ -106,9 +110,12 @@ public class PK2FileSystem {
 
 
     private static File findFile(File dir, String lowercase) {
-        if (!dir.exists()) return null;
+        if (!dir.isDirectory()) return null;
 
-        FilenameFilter filter = (d, name) -> lowercase.equals(name.toLowerCase());
+        FilenameFilter filter = (d, name) ->
+            lowercase.equals(name.toLowerCase(Locale.ROOT))
+            && new File(d, name).isFile();
+
         File[] res = dir.listFiles(filter);
 
         return (res == null || res.length == 0) ? null : res[0];
